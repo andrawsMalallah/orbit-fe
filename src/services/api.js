@@ -18,6 +18,23 @@ api.interceptors.request.use((config) => {
   return config
 })
 
+// The server always answers with JSON. Anything else (usually the site's own page, when
+// VITE_API_URL points to the wrong address) counts as a failed request, so pages show their
+// error message instead of trying to read a web page as content.
+api.interceptors.response.use((response) => {
+  const contentType = String(response.headers['content-type'] ?? '')
+  const hasBody = response.status !== 204 && response.data !== ''
+
+  if (hasBody && !contentType.includes('application/json')) {
+    const notJsonError = new Error('The server address answered with something that is not JSON.')
+    notJsonError.response = { status: response.status, data: null }
+    notJsonError.config = response.config
+    return Promise.reject(notJsonError)
+  }
+
+  return response
+})
+
 export function setupApiInterceptors(router, getAuthStore) {
   api.interceptors.response.use(
     (response) => response,
