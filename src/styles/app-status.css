@@ -1,0 +1,55 @@
+/* "You're offline" and "New version available" (AppStatus.vue) */
+
+/* Below the notifications and the open mobile menu. Clicks beside the messages reach the page. */
+.app-status {
+  position: fixed;
+  bottom: var(--space-lg);
+  left: 50%;
+  z-index: 240;
+  width: min(26rem, calc(100vw - 2 * var(--space-lg)));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.app-status__message {
+  margin: var(--space-sm) 0 0;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border-bright);
+  border-left: 3px solid var(--color-secondary);
+  background: var(--color-bg-panel);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  font-size: 0.9rem;
+  pointer-events: auto;
+}
+
+.app-status__message--update {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-md);
+  border-left-color: var(--color-accent);
+}
+
+.app-status__message--update p {
+  margin: 0;
+}
+
+.app-status__actions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+/* On phones the dashboard's pop-up messages fill the bottom of the screen. */
+@media (max-width: 768px) {
+  .app-status {
+    top: calc(var(--nav-height) + var(--space-xs));
+    bottom: auto;
+  }
+
+  /* Slim, so it fits above the page's title. */
+  .app-status__message:first-child {
+    margin-top: 0;
+    padding-block: var(--space-xs);
+  }
+}

@@ -1,0 +1,113 @@
+/*
+ * Cut corners, shared by every framed element.
+ *
+ * Cutting the element itself would also cut away its border, its glow and the keyboard focus
+ * ring. So the element stays a plain box, and two layers behind its content are cut instead:
+ * ::before is the border, and ::after is the fill, one line width smaller.
+ *
+ * To restyle one, change its variables instead of "border" and "background".
+ */
+
+.hud-frame,
+.btn,
+.nav-toggle,
+.social-links__link,
+.hud-toggle__track {
+  --cut-size: 6px;
+  --cut-line: 1px;
+  --cut-border: var(--color-border-bright);
+  --cut-fill: var(--color-bg-panel);
+  --cut-shape: polygon(
+    0 var(--cut-size),
+    var(--cut-size) 0,
+    calc(100% - var(--cut-size)) 0,
+    100% var(--cut-size),
+    100% calc(100% - var(--cut-size)),
+    calc(100% - var(--cut-size)) 100%,
+    var(--cut-size) 100%,
+    0 calc(100% - var(--cut-size))
+  );
+  /* A slightly smaller cut keeps the line equally thick on the slanted parts. */
+  --cut-inner-size: calc(var(--cut-size) - 0.586 * var(--cut-line));
+  --cut-inner-shape: polygon(
+    0 var(--cut-inner-size),
+    var(--cut-inner-size) 0,
+    calc(100% - var(--cut-inner-size)) 0,
+    100% var(--cut-inner-size),
+    100% calc(100% - var(--cut-inner-size)),
+    calc(100% - var(--cut-inner-size)) 100%,
+    var(--cut-inner-size) 100%,
+    0 calc(100% - var(--cut-inner-size))
+  );
+
+  position: relative;
+  /* Keeps the two layers behind the content, but in front of the page. */
+  isolation: isolate;
+  /* Invisible here. Windows' high contrast mode shows it, where the layers have no color. */
+  border: var(--cut-line) solid transparent;
+  background: none;
+  transition: color var(--transition-fast), filter var(--transition-base);
+}
+
+.hud-frame::before,
+.btn::before,
+.nav-toggle::before,
+.social-links__link::before,
+.hud-toggle__track::before,
+.hud-frame::after,
+.btn::after,
+.nav-toggle::after,
+.social-links__link::after,
+.hud-toggle__track::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  transition: background-color var(--transition-fast);
+}
+
+.hud-frame::before,
+.btn::before,
+.nav-toggle::before,
+.social-links__link::before,
+.hud-toggle__track::before {
+  inset: calc(-1 * var(--cut-line));
+  background-color: var(--cut-border);
+  clip-path: var(--cut-shape);
+}
+
+.hud-frame::after,
+.btn::after,
+.nav-toggle::after,
+.social-links__link::after,
+.hud-toggle__track::after {
+  inset: 0;
+  background-color: var(--cut-fill);
+  clip-path: var(--cut-inner-shape);
+}
+
+/* Panels: bigger cuts, with bright brackets on two corners like the logo. */
+
+.hud-frame {
+  --cut-size: var(--corner-cut);
+  --cut-border: var(--color-border);
+}
+
+.hud-frame::before {
+  background-image:
+    linear-gradient(var(--color-accent), var(--color-accent)),
+    linear-gradient(var(--color-accent), var(--color-accent));
+  background-position: 0 0, 100% 100%;
+  background-repeat: no-repeat;
+  background-size: 1.5rem 1.5rem;
+}
+
+.hud-frame:not(.hud-frame--static):hover {
+  --cut-border: var(--color-border-accent);
+  filter: drop-shadow(0 0 12px var(--color-accent-glow));
+}
+
+/* A picture reaches the edges of its frame, so it needs the same cuts. */
+.hud-frame--picture > * {
+  clip-path: var(--cut-inner-shape);
+}

@@ -1,0 +1,237 @@
+.hero {
+  position: relative;
+  padding: var(--space-3xl) var(--space-lg) var(--space-2xl);
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 80% at 20% 50%,
+    var(--color-accent-glow) 0%,
+    transparent 55%
+  );
+  pointer-events: none;
+}
+
+/* The edge of a planet (PlanetHorizon.vue), on the side the text leaves empty. */
+
+.planet-horizon {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(62%, 64rem);
+  height: 100%;
+  pointer-events: none;
+  /* Hides where the drawing ends, which would show as a straight line in the glow behind it. */
+  mask-image: linear-gradient(90deg, transparent, black 45%);
+}
+
+.planet-horizon__ground {
+  fill: var(--color-bg);
+}
+
+.planet-horizon__edge {
+  fill: none;
+  stroke-width: 2.5px;
+  filter: drop-shadow(0 0 6px var(--color-accent));
+}
+
+.planet-horizon__air-near {
+  stop-color: var(--color-accent);
+  stop-opacity: 0.4;
+}
+
+.planet-horizon__air-middle {
+  stop-color: var(--color-accent);
+  stop-opacity: 0.16;
+}
+
+.planet-horizon__air-far,
+.planet-horizon__edge-dark {
+  stop-color: var(--color-accent);
+  stop-opacity: 0;
+}
+
+.planet-horizon__ground-dark {
+  stop-color: var(--color-accent);
+  stop-opacity: 0;
+}
+
+.planet-horizon__ground-lit {
+  stop-color: var(--color-accent);
+  stop-opacity: 0.14;
+}
+
+.planet-horizon__edge-cyan {
+  stop-color: var(--color-accent);
+}
+
+.planet-horizon__edge-bright {
+  stop-color: #e6fdff;
+}
+
+.planet-horizon__edge-copper {
+  stop-color: var(--color-secondary-bright);
+}
+
+.hero__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.hero__content {
+  max-width: 36rem;
+}
+
+.hero__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--color-secondary);
+  margin-bottom: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.hero__eyebrow::before {
+  content: '◆';
+  font-size: 0.5rem;
+  color: var(--color-accent);
+}
+
+.hero__headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-lg);
+  background: linear-gradient(
+    135deg,
+    var(--color-text) 0%,
+    var(--color-text-muted) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero__subtext {
+  color: var(--color-text-muted);
+  max-width: 42ch;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  border-left: 2px solid var(--color-border-bright);
+  padding-left: var(--space-lg);
+}
+
+.hero__role {
+  margin-bottom: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--color-accent);
+}
+
+.hero__availability {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-success);
+}
+
+.hero__availability::before {
+  content: '';
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+.projects-section {
+  padding: var(--space-3xl) var(--space-lg);
+  position: relative;
+}
+
+.projects-section__header {
+  max-width: var(--max-width);
+  margin: 0 auto var(--space-2xl);
+}
+
+.projects-section__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.projects-grid {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-xl);
+}
+
+/* One project on its own fills the row, with its picture beside the text. */
+@media (min-width: 769px) {
+  .projects-grid--single {
+    grid-template-columns: 1fr;
+  }
+
+  .projects-grid--single .project-card__link {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .projects-grid--single .project-card__image {
+    border-right: 1px solid var(--color-border);
+    border-bottom: 0;
+  }
+
+  .projects-grid--single .project-card__body {
+    align-self: center;
+    padding: var(--space-2xl);
+  }
+
+  .projects-grid--single .project-card__name {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: var(--space-2xl) var(--space-lg);
+  }
+
+  /* Here it sits behind the text, so it stays faint and below the headline. */
+  .planet-horizon {
+    width: 100%;
+    height: 13rem;
+    opacity: 0.45;
+    mask-image: linear-gradient(transparent, black 45%);
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+}

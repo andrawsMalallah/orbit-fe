@@ -1,0 +1,173 @@
+/* "Page not found": 404 with a black hole as the zero. */
+
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.not-found__scene {
+  width: min(100%, 45rem);
+  height: auto;
+  overflow: visible;
+  margin-bottom: var(--space-lg);
+}
+
+.not-found__star {
+  fill: var(--color-text-muted);
+}
+
+.not-found__digit {
+  font-family: var(--font-display);
+  font-size: 250px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.not-found__digit-far {
+  stop-color: var(--color-text);
+}
+
+.not-found__digit-near {
+  stop-color: var(--color-accent);
+  stop-opacity: 0;
+}
+
+.not-found__glow-center {
+  stop-color: var(--color-accent);
+  stop-opacity: 0.4;
+}
+
+.not-found__glow-edge {
+  stop-color: var(--color-accent);
+  stop-opacity: 0;
+}
+
+.not-found__hole {
+  fill: var(--color-bg);
+  stroke: var(--color-accent);
+  stroke-width: 4px;
+  filter: drop-shadow(0 0 10px var(--color-accent));
+}
+
+.not-found__disc {
+  fill: none;
+}
+
+/* Bright streaks along the near half make the gas look like it is turning. */
+.not-found__streak {
+  fill: none;
+  stroke: #ffe3c7;
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  stroke-dasharray: 22 138;
+  opacity: 0.75;
+  animation: not-found-disc-flow 5s linear infinite;
+}
+
+.not-found__streak:nth-of-type(even) {
+  animation-duration: 3.5s;
+}
+
+.not-found__disc-center {
+  stop-color: var(--color-secondary-bright);
+}
+
+.not-found__disc-edge {
+  stop-color: var(--color-secondary);
+  stop-opacity: 0.25;
+}
+
+/* The address that led here drifts in and stays caught in orbit. */
+.not-found__orbit {
+  transform-origin: 360px 180px;
+  animation:
+    not-found-capture 2.4s var(--ease-out) backwards,
+    not-found-orbit 48s linear infinite;
+}
+
+.not-found__orbit-text {
+  fill: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+
+.not-found__title {
+  margin-bottom: var(--space-md);
+}
+
+.not-found__text {
+  max-width: 52ch;
+  color: var(--color-text-muted);
+}
+
+.not-found__address {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+@keyframes not-found-capture {
+  from {
+    opacity: 0;
+    scale: 1.7;
+  }
+}
+
+@keyframes not-found-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* One full repeat of the dashes: 22 + 138. */
+@keyframes not-found-disc-flow {
+  to {
+    stroke-dashoffset: -160;
+  }
+}
+
+@media (max-width: 600px) {
+  /* The drawing shrinks with the screen, so its small text has to grow. */
+  .not-found__orbit-text {
+    font-size: 24px;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* Shown instead of the whole site when a page breaks or can't load. */
+
+.crash-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+}
+
+.crash-screen__panel {
+  max-width: 30rem;
+  padding: var(--space-2xl);
+  text-align: center;
+}
+
+.crash-screen__title {
+  margin-bottom: var(--space-md);
+  font-size: clamp(1.5rem, 5vw, 2rem);
+}
+
+.crash-screen__text {
+  margin-bottom: var(--space-lg);
+  color: var(--color-text-muted);
+}

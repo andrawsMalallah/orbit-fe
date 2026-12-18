@@ -1,0 +1,157 @@
+.form-group {
+  margin-bottom: var(--space-md);
+}
+
+.form-label {
+  display: block;
+  margin-bottom: var(--space-xs);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  background: var(--color-bg-input);
+  border: 1px solid var(--color-border-input);
+  color: var(--color-text);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* The browser's own arrow ignores the padding, so it is replaced by one we can place. */
+.form-select {
+  --select-arrow-size: 0.75rem;
+  --select-side-space: 0.85rem;
+
+  appearance: none;
+  padding-right: calc(2 * var(--select-side-space) + var(--select-arrow-size));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%238499ae' stroke-width='1.5'%3E%3Cpath d='M1 3.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--select-side-space) center;
+  background-size: var(--select-arrow-size);
+  text-overflow: ellipsis;
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 0;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 12px var(--color-accent-glow);
+}
+
+.form-input[aria-invalid='true'],
+.form-textarea[aria-invalid='true'],
+.form-select[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
+
+.form-input[aria-invalid='true']:focus,
+.form-textarea[aria-invalid='true']:focus,
+.form-select[aria-invalid='true']:focus {
+  outline-color: var(--color-danger);
+  box-shadow: none;
+}
+
+.form-textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.form-error {
+  color: var(--color-danger);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  margin-top: var(--space-xs);
+}
+
+.form-hint {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  margin-top: var(--space-sm);
+}
+
+.form-success {
+  color: var(--color-success);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  margin-top: var(--space-xs);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: 0.75rem 1.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  --cut-border: var(--color-accent);
+  color: var(--color-accent);
+  filter: drop-shadow(0 0 8px var(--color-accent-glow));
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  --cut-border: var(--color-accent);
+  --cut-fill: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.btn--primary:hover:not(:disabled) {
+  --cut-border: var(--color-accent-dim);
+  --cut-fill: var(--color-accent-dim);
+  color: var(--color-bg);
+  filter: drop-shadow(0 0 12px var(--color-accent-glow));
+}
+
+.btn--danger {
+  --cut-border: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.btn--danger:hover:not(:disabled) {
+  --cut-border: var(--color-danger);
+  --cut-fill: var(--color-danger);
+  color: var(--color-bg);
+  filter: drop-shadow(0 0 8px rgba(255, 77, 106, 0.3));
+}
+
+.btn--small {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.75rem;
+}
+
+.btn--full {
+  width: 100%;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}

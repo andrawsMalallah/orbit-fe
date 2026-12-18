@@ -1,0 +1,123 @@
+.contact-page__layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.contact-page__layout--single {
+  grid-template-columns: minmax(0, 640px);
+}
+
+.contact-page__info {
+  padding: var(--space-xl);
+}
+
+.contact-page__info p {
+  margin-bottom: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.contact-page__info a {
+  color: var(--color-accent);
+}
+
+.contact-page__info strong {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-secondary);
+  margin-bottom: var(--space-xs);
+  font-weight: 500;
+}
+
+.contact-page__form-panel {
+  padding: var(--space-xl);
+}
+
+.about-page__body {
+  max-width: 65ch;
+  margin-bottom: var(--space-2xl);
+  color: var(--color-text-muted);
+  line-height: 1.75;
+  padding: var(--space-xl);
+}
+
+.about-page__skills {
+  margin-bottom: var(--space-2xl);
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* A short accent edge, so skills don't look like the links below them. */
+.skill-list__item {
+  padding: var(--space-sm) var(--space-md);
+  border-left: 2px solid var(--color-accent);
+  background: var(--color-bg-panel);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.about-page__social {
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--color-border);
+}
+
+.social-links {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.social-links__link {
+  padding: var(--space-sm) var(--space-lg);
+  --cut-size: 5px;
+  --cut-border: var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+.social-links__link--cv {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  --cut-border: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.social-links__icon {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+}
+
+.social-links__link:hover {
+  --cut-border: var(--color-accent);
+  color: var(--color-accent);
+  filter: drop-shadow(0 0 6px var(--color-accent-glow));
+}
+
+@media (max-width: 768px) {
+  .contact-page__layout,
+  .contact-page__layout--single {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .contact-page__info,
+  .contact-page__form-panel {
+    padding: var(--space-lg);
+  }
+}

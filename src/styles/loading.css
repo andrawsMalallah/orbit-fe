@@ -1,0 +1,177 @@
+/* Loading: the outline of the coming page with a scan line, and the spinner in buttons. */
+
+.loading-outline {
+  position: relative;
+}
+
+/* Most answers come faster than this, so the outline waits a moment instead of flashing by. */
+.loading-outline__shape {
+  position: relative;
+  overflow: hidden;
+  animation: loading-appear 0.2s 0.2s backwards;
+}
+
+.loading-outline__shape::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-right: 1px solid var(--color-accent);
+  background: linear-gradient(90deg, transparent calc(100% - 5rem), var(--color-accent-glow));
+  opacity: 0.6;
+  animation: loading-scan 2.4s linear infinite;
+}
+
+@keyframes loading-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes loading-scan {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-outline__shape::after {
+    animation: none;
+    transform: translateX(-45%);
+  }
+}
+
+/* Over the outline instead of above it, so the page doesn't move when it shows up. */
+.load-status {
+  position: absolute;
+  top: var(--space-lg);
+  left: 50%;
+  z-index: 2;
+  width: min(28rem, 100% - 2 * var(--space-md));
+  padding: var(--space-lg);
+  transform: translateX(-50%);
+  border: 1px solid var(--color-border-bright);
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-bg-panel);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+.load-status__text {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.load-state {
+  position: relative;
+}
+
+/* Also waits a moment, so a quick update doesn't blink. */
+.load-state__content--busy {
+  opacity: 0.45;
+  pointer-events: none;
+  transition: opacity 0.2s 0.2s;
+}
+
+/* Parts of an outline */
+
+.outline-bar {
+  display: block;
+  width: 100%;
+  height: 0.7em;
+  background: var(--color-border);
+}
+
+.outline-bar--title {
+  width: 45%;
+  height: 1.1em;
+}
+
+.outline-bar--label {
+  width: 9rem;
+}
+
+.outline-bar--heading {
+  width: min(70%, 22rem);
+  height: 0.8em;
+}
+
+.outline-bar--heading + .outline-bar--heading {
+  margin-top: 0.25em;
+}
+
+.outline-text {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.outline-text .outline-bar:nth-child(3n) {
+  width: 88%;
+}
+
+.outline-text .outline-bar:last-child:not(:first-child) {
+  width: 62%;
+}
+
+.outline-picture {
+  aspect-ratio: 16 / 9;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.outline-field {
+  height: 2.9rem;
+  margin-bottom: var(--space-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-input);
+}
+
+.outline-field--tall {
+  height: 8.75rem;
+}
+
+.outline-button {
+  width: 9rem;
+  height: 2.9rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-panel);
+}
+
+.outline-row {
+  display: flex;
+  align-items: center;
+  height: 3.4rem;
+  padding: 0 var(--space-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-panel);
+}
+
+.outline-row + .outline-row {
+  border-top: 0;
+}
+
+/* Buttons */
+
+.btn--busy:disabled {
+  opacity: 0.75;
+  cursor: progress;
+}
+
+.btn__spinner {
+  flex-shrink: 0;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: button-spin 0.8s linear infinite;
+}
+
+@keyframes button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

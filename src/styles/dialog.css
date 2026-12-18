@@ -1,0 +1,71 @@
+/* Pop-up windows (BaseDialog.vue): the confirmation box and the full message. */
+
+.dialog {
+  width: min(40rem, calc(100vw - 2 * var(--space-md)));
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  color-scheme: dark;
+  filter: drop-shadow(0 0 20px var(--color-accent-glow));
+  animation: dialog-enter var(--transition-base);
+}
+
+.dialog--small {
+  width: min(28rem, calc(100vw - 2 * var(--space-md)));
+}
+
+.dialog::backdrop {
+  background: rgba(5, 7, 9, 0.8);
+  animation: dialog-backdrop-enter var(--transition-base);
+}
+
+.dialog__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  max-height: calc(100dvh - 2 * var(--space-xl));
+  padding: var(--space-xl);
+}
+
+.dialog__title {
+  font-size: 1.2rem;
+  overflow-wrap: anywhere;
+}
+
+.dialog__text {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+@keyframes dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@keyframes dialog-backdrop-enter {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .dialog__panel {
+    padding: var(--space-lg);
+  }
+
+  .dialog--small .btn {
+    flex: 1 1 auto;
+  }
+}

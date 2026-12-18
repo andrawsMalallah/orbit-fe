@@ -1,0 +1,52 @@
+/*
+ * Only the bar is visible, never its background, and only while the mouse is on it.
+ * Phones and tablets have no hover, so they keep their own thin scrollbars.
+ */
+@media (hover: hover) {
+  /*
+   * The color is a variable on the scrolling area, not on the bar, because Chrome
+   * only redraws the bar when the area itself changes.
+   */
+  * {
+    --scrollbar-bar-color: transparent;
+  }
+
+  /* The page's own bar. usePageScrollbarHover adds the class near the right edge. */
+  html.page-scrollbar-hover,
+  html.page-scrollbar-hover > body,
+  /* Scrolling areas inside the page, such as a long message or a text box. */
+  body :hover {
+    --scrollbar-bar-color: var(--color-accent-dim);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    /* The see-through border makes the bar look thinner but keeps it easy to grab. */
+    border: 3px solid transparent;
+    background-color: var(--scrollbar-bar-color);
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover,
+  ::-webkit-scrollbar-thumb:active {
+    border-width: 2px;
+    background-color: var(--color-accent);
+  }
+
+  /* Firefox has no parts to style, only colors. */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-bar-color) transparent;
+    }
+  }
+}
