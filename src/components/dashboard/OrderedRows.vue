@@ -1,6 +1,6 @@
 <template>
   <fieldset class="ordered-rows">
-    <legend class="form-label">{{ title }}</legend>
+    <legend :class="hideTitle ? 'visually-hidden' : 'form-label'">{{ title }}</legend>
     <p v-if="hint" class="form-hint ordered-rows__hint">{{ hint }}</p>
 
     <div v-for="(row, index) in rows" :key="index" class="ordered-rows__row">
@@ -56,6 +56,8 @@ const rows = defineModel({ type: Array, required: true })
 
 defineProps({
   title: { type: String, required: true },
+  // For a box whose heading already says it. Screen readers still hear the title.
+  hideTitle: { type: Boolean, default: false },
   hint: { type: String, default: '' },
   // Leave this out for a fixed list, where rows can only be reordered.
   createRow: { type: Function, default: null },

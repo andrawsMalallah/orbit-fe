@@ -1,5 +1,8 @@
 <template>
   <div class="admin-panel">
+    <!-- Outside LoadState, so the box is already named while it loads. -->
+    <h2 v-if="title" class="admin-panel__title">{{ title }}</h2>
+
     <LoadState :state="state">
       <form
         :ref="state.setFormElement"
@@ -30,6 +33,8 @@ import LoadState from '@/components/loading/LoadState.vue'
 defineProps({
   // What useContentForm returns.
   state: { type: Object, required: true },
+  // Heading inside the box, for pages that show more than one of these forms.
+  title: { type: String, default: '' },
   saveText: { type: String, default: 'Save changes' },
 })
 </script>

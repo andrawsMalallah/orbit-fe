@@ -1,8 +1,9 @@
 <template>
-  <ContentForm :state="contentForm" save-text="Save skills">
+  <ContentForm :state="contentForm" title="Skills" save-text="Save skills">
     <OrderedRows
       v-model="form.skills"
       title="Skills"
+      hide-title
       hint="Shown on the About page in this order."
       :create-row="() => ({ label: '', is_visible: true })"
       :max-rows="MAX_SKILLS"

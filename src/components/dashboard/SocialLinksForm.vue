@@ -1,8 +1,9 @@
 <template>
-  <ContentForm :state="contentForm" save-text="Save links">
+  <ContentForm :state="contentForm" title="Social links" save-text="Save links">
     <OrderedRows
       v-model="form.social_links"
       title="Links"
+      hide-title
       hint="Shown on the About page in this order."
       :create-row="() => ({ label: '', url: '', is_visible: true })"
       :max-rows="MAX_LINKS"

@@ -78,10 +78,7 @@
       </form>
     </div>
 
-    <h2 class="admin-panel__title">Skills</h2>
     <SkillsForm />
-
-    <h2 class="admin-panel__title">Social links</h2>
     <SocialLinksForm />
   </div>
 </template>

@@ -514,15 +514,27 @@
   align-self: center;
 }
 
+/*
+ * Always one line: when the tabs don't fit, they scroll sideways. No scrollbar, because it
+ * looks like part of the tabs; the cut-off tab at the edge shows there is more.
+ */
 .content-sections {
   display: flex;
-  flex-wrap: wrap;
+  overflow-x: auto;
+  scrollbar-width: none;
   gap: var(--space-xs);
   margin-bottom: var(--space-lg);
   border-bottom: 1px solid var(--color-border);
 }
 
+/* Older Safari doesn't know scrollbar-width. */
+.content-sections::-webkit-scrollbar {
+  display: none;
+}
+
 .content-sections__link {
+  flex: none;
+  white-space: nowrap;
   padding: 0.7rem var(--space-md);
   border-bottom: 2px solid transparent;
   color: var(--color-text-muted);
@@ -534,6 +546,11 @@
 .content-sections__link.router-link-active {
   border-bottom-color: var(--color-accent);
   color: var(--color-accent);
+}
+
+/* Drawn inside the tab, because the scrolling row would cut off a ring outside it. */
+.content-sections__link:focus-visible {
+  outline-offset: -2px;
 }
 
 .content-form__actions {
